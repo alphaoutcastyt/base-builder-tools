@@ -1,4 +1,4 @@
-# base-builder-tools — Base Builder Tools
+# Base Builder Tools
 
 Static task dapp for Base and GitHub flows.
 
