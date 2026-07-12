@@ -1,0 +1,8 @@
+{
+  "name": "base-builder-tools",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "node serve.js"
+  }
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Base Builder Tools — Demo</title>
+  <style>
+    body{font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial;max-width:900px;margin:2rem}
+    button{margin:0.25rem}
+    input{margin:0.25rem}
+    pre{background:#f6f8fa;padding:1rem;overflow:auto}
+  </style>
+</head>
+<body>
+  <h1>Base Builder Tools — Demo</h1>
+  <p>Connect a wallet (MetaMask / window.ethereum) to deploy the proof contract or send zero-value self-transactions.</p>
+
+  <div>
+    <button id="connectBtn">Connect Wallet</button>
+    <span id="account">Not connected</span>
+  </div>
+
+  <h2>Deploy proof contract</h2>
+  <div>
+    <button data-count="1" class="deployBtn">Deploy 1</button>
+    <button data-count="5" class="deployBtn">Deploy 5</button>
+    <button data-count="10" class="deployBtn">Deploy 10</button>
+  </div>
+
+  <h2>Send zero-value self transactions</h2>
+  <div>
+    <button data-count="1" class="selfBtn">Send 1</button>
+    <button data-count="5" class="selfBtn">Send 5</button>
+    <button data-count="10" class="selfBtn">Send 10</button>
+  </div>
+
+  <h2>Check public GitHub commit count</h2>
+  <div>
+    <input id="ghUser" placeholder="GitHub username" />
+    <button id="checkGh">Check commits</button>
+  </div>
+
+  <h2>Check contract deploy count (Blockscout)</h2>
+  <div>
+    <input id="addr" placeholder="Address (0x...)" style="width:360px" />
+    <button id="checkBs">Check deploys</button>
+  </div>
+
+  <h2>Output</h2>
+  <pre id="out">Ready.</pre>
+
+  <script src="app.js"></script>
+</body>
+</html>

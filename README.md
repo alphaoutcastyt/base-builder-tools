@@ -1,68 +1,51 @@
-# base-builder-toolsBase Builder Tools
-Static task dapp for Base and GitHub flows:
+# base-builder-tools — Base Builder Tools
 
-Builder: deploy 1, 5, or 10 minimal contracts from the connected wallet.
-Onchain: send explicit, wallet-confirmed, zero-value self transactions to increase the connected wallet's Base transaction count.
-GitHub: generate local commands for 1, 50, or 100 public commits and check public commit count by username.
-Security Model
-This app is intentionally small and dependency-free.
+Static task dapp for Base and GitHub flows.
 
-No private key input
-No backend
-No database
-No analytics
-No external scripts or CDN assets
-Read-only Blockscout API call for historical deploy count
-Read-only GitHub Search API call for public commit count
-No token approvals
-No personal_sign, eth_sign, or typed-data signature requests
-Only Base mainnet transaction requests are built
-The wallet confirmation screen is the final source of truth. Before confirming, users should check:
+This repository contains a minimal dependency-free static site that demonstrates:
 
-Contract deploy transactions have no to address and value = 0.
-Minimal transaction helper transactions have to = your own address and value = 0.
-The contract deploy counter sends the connected wallet address to Base Blockscout's public API. The GitHub panel sends the entered username to GitHub's public Search API. Neither API call grants wallet or GitHub permissions.
+- A minimal proof contract that stores the deployer address.
+- Creation and runtime bytecode for the proof contract.
+- A tiny static server (serve.js) for local testing.
+- A small browser UI (web/) that uses a Web3 provider (window.ethereum) to deploy contracts and send zero-value self-transactions and to query GitHub commit counts.
 
-Gas
-Base mainnet transactions are not free. The onchain helper uses low-cost zero-value self transactions, but every transaction still needs gas.
+Files added/updated
 
-Run Locally
-Use the included dependency-free server:
+- contracts/BaseBuilderProof.sol — Solidity source for the minimal proof contract.
+- bytecode/creation.hex — contract creation (deployment) bytecode.
+- bytecode/runtime.hex — contract runtime bytecode.
+- serve.js — minimal dependency-free static server (node).
+- package.json — provides `npm start` to run the server.
+- web/index.html — minimal UI for connecting a wallet, deploying contracts, sending self-transactions, and querying GitHub commit count.
+- web/app.js — client-side logic used by the UI.
+
+Run locally
+
+Install node if you want to use the bundled serve.js and npm script. No additional npm dependencies are required.
 
 npm start
-Or run it directly:
-
+# or
 node serve.js
-Any other static web server also works:
-
-python -m http.server 5173
-Then open:
-
+# then open
 http://localhost:5173
-Publish
-This folder can be published as a static site on GitHub Pages, Cloudflare Pages, Netlify, Vercel, or any regular web server.
 
-For GitHub Pages:
+Browser UI notes
 
-Put these files in a public repository.
-Enable Pages for the repository branch/folder.
-Share the Pages URL.
-Contract Bytecode
-The builder flow deploys a small proof contract instead of a token, approval contract, or admin-controlled contract.
+- The UI expects a Web3 provider (like MetaMask) available as window.ethereum.
+- Deployments are performed by sending transactions whose data equals the creation bytecode. Your wallet will prompt to sign each transaction — gas must be paid by the connected account.
+- The onchain helper sends zero-value transactions to your own address; these still require gas.
+- The GitHub commit counter uses the public GitHub Search API. For higher rate limits or more correct results, provide a GitHub token in the browser console or modify web/app.js to add Authorization headers.
 
-Its constructor stores the deployer address in storage slot 0. The runtime returns that stored address for read calls. In Solidity-like terms, it behaves like:
+Security model
 
-contract BaseBuilderProof {
-    address public builder;
+- No private key input in the UI.
+- No backend, DB, analytics, external scripts, or CDNs are used.
+- Read-only external API calls are performed for convenience (GitHub and Blockscout).
 
-    constructor() {
-        builder = msg.sender;
-    }
-}
-Creation bytecode:
+Contract summary
 
-0x33600055600b6010600039600b6000f360005460005260206000f3
-Runtime bytecode:
+The proof contract stores the deployer (builder) address in storage slot 0 and exposes it via an auto-generated public getter `builder()`.
 
-0x60005460005260206000f3
-This creates a real contract account and records the deployer address. It has no token logic, no approvals, no transfer function, no owner-only controls, and no external calls.
+Creation and runtime bytecode are included in bytecode/*.hex.
+
+License: MIT
