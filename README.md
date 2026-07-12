@@ -48,4 +48,3 @@ The proof contract stores the deployer (builder) address in storage slot 0 and e
 
 Creation and runtime bytecode are included in bytecode/*.hex.
 
-License: MIT
