@@ -36,7 +36,7 @@ Browser UI notes
 - The onchain helper sends zero-value transactions to your own address; these still require gas.
 - The GitHub commit counter uses the public GitHub Search API. For higher rate limits or more correct results, provide a GitHub token in the browser console or modify web/app.js to add Authorization headers.
 
-Security model
+Security model 
 
 - No private key input in the UI.
 - No backend, DB, analytics, external scripts, or CDNs are used.
